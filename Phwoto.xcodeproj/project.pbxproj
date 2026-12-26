@@ -1,0 +1,682 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01B54108B3AC7C02D5FD05A3 /* PhwotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B3FA596F4D5879F039FAE1 /* PhwotoTests.swift */; };
+		03F1744FE0289BF0BD94F194 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77546494B1C9F2A5868651CE /* PhotoStore.swift */; };
+		040858A5396F2B64A55A00D3 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77546494B1C9F2A5868651CE /* PhotoStore.swift */; };
+		08A0E83722BF3A5A176A96B4 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA4555B1339DCA29AAEA5E /* Rotation.swift */; };
+		0A1B974A2766487F41D4410E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */; };
+		21E8EAF84E3FF9B235C06784 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */; };
+		2346291B57F646526CEFAE37 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3396F1636301AA89E7B5874 /* PhotoLoader.swift */; };
+		43D27922D71238CEF949A934 /* PhwotoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D54D84035CAAFE0F8F4CF223 /* PhwotoWidget.swift */; };
+		5D87C10E48844570F0BB5E36 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA4555B1339DCA29AAEA5E /* Rotation.swift */; };
+		91472B9FB587185077EFD806 /* Indexer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8810F6FAF18D9565DE216EB5 /* Indexer.swift */; };
+		94DEE8D3624191AF34FABF04 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F810368299988C73F4B47CC3 /* Assets.xcassets */; };
+		97496C2F3EEC3B6D5F9DF9A8 /* WidgetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */; };
+		AD4A93C40539B586BDA0DD82 /* PhwotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440DECC56DF274F55204AB97 /* PhwotoApp.swift */; };
+		AE81FFD0D30065B70D86B70A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */; };
+		C1A6A3602B343CE0B69656A9 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA4555B1339DCA29AAEA5E /* Rotation.swift */; };
+		C9971F0A809578D424AD69FE /* PhwotoWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8C2736FBCA40B7B76218FC23 /* PhwotoWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA25623002DA653D4DFDD6A7 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3396F1636301AA89E7B5874 /* PhotoLoader.swift */; };
+		DF7C5619E1C4758682551188 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77546494B1C9F2A5868651CE /* PhotoStore.swift */; };
+		F198C6EE63790B0961AE38C6 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3396F1636301AA89E7B5874 /* PhotoLoader.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		67344B4BB0BE340FF123EF9C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48BE59050251930AB03DB411 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B5974082EE56C4CFFACE0214;
+			remoteInfo = Phwoto;
+		};
+		8C9CAA6D533CD529B1E9490D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48BE59050251930AB03DB411 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 312A3054F3F147AAF0DEDCDC;
+			remoteInfo = PhwotoWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A4ADBE6720BEDE634A7DE047 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C9971F0A809578D424AD69FE /* PhwotoWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1EBA4555B1339DCA29AAEA5E /* Rotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rotation.swift; sourceTree = "<group>"; };
+		2D29D4E207AB5435523E8FD6 /* Phwoto.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Phwoto.entitlements; sourceTree = "<group>"; };
+		440DECC56DF274F55204AB97 /* PhwotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhwotoApp.swift; sourceTree = "<group>"; };
+		5F604AB7FCF21397DBDBFE03 /* PhwotoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhwotoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F82339335E544DD6704893C /* PhwotoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhwotoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetUITests.swift; sourceTree = "<group>"; };
+		62B3FA596F4D5879F039FAE1 /* PhwotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhwotoTests.swift; sourceTree = "<group>"; };
+		7241DD76B3BFD85750522782 /* Phwoto.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Phwoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		77546494B1C9F2A5868651CE /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
+		796C23C8E378D0D5E550E1AD /* PhwotoWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PhwotoWidget.entitlements; sourceTree = "<group>"; };
+		8810F6FAF18D9565DE216EB5 /* Indexer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indexer.swift; sourceTree = "<group>"; };
+		8C2736FBCA40B7B76218FC23 /* PhwotoWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PhwotoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		92C10571030F1797F686DB7B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BED4B2B7AA2F7E481A131472 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D3396F1636301AA89E7B5874 /* PhotoLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLoader.swift; sourceTree = "<group>"; };
+		D54D84035CAAFE0F8F4CF223 /* PhwotoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhwotoWidget.swift; sourceTree = "<group>"; };
+		F810368299988C73F4B47CC3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0C96F3712D0EB9BBD6CE996C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				62B3FA596F4D5879F039FAE1 /* PhwotoTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		1014D79993941A919B41D0A5 = {
+			isa = PBXGroup;
+			children = (
+				B50C3100DF6BF0891FB6EE92 /* App */,
+				33758821B267514C79E91A2F /* Shared */,
+				0C96F3712D0EB9BBD6CE996C /* Tests */,
+				BF2471E89FF5BEE99A091E82 /* UITests */,
+				2D066C436DC681BCC6CE484B /* Widget */,
+				6A76A82A88D444422E87C366 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2D066C436DC681BCC6CE484B /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				BED4B2B7AA2F7E481A131472 /* Info.plist */,
+				796C23C8E378D0D5E550E1AD /* PhwotoWidget.entitlements */,
+				D54D84035CAAFE0F8F4CF223 /* PhwotoWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		33758821B267514C79E91A2F /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D3396F1636301AA89E7B5874 /* PhotoLoader.swift */,
+				77546494B1C9F2A5868651CE /* PhotoStore.swift */,
+				BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */,
+				1EBA4555B1339DCA29AAEA5E /* Rotation.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6A76A82A88D444422E87C366 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7241DD76B3BFD85750522782 /* Phwoto.app */,
+				5F82339335E544DD6704893C /* PhwotoTests.xctest */,
+				5F604AB7FCF21397DBDBFE03 /* PhwotoUITests.xctest */,
+				8C2736FBCA40B7B76218FC23 /* PhwotoWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B50C3100DF6BF0891FB6EE92 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F810368299988C73F4B47CC3 /* Assets.xcassets */,
+				8810F6FAF18D9565DE216EB5 /* Indexer.swift */,
+				92C10571030F1797F686DB7B /* Info.plist */,
+				2D29D4E207AB5435523E8FD6 /* Phwoto.entitlements */,
+				440DECC56DF274F55204AB97 /* PhwotoApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BF2471E89FF5BEE99A091E82 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		312A3054F3F147AAF0DEDCDC /* PhwotoWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AAF59C6927E8E8E6187C12C /* Build configuration list for PBXNativeTarget "PhwotoWidget" */;
+			buildPhases = (
+				6A5B674E31B4ADA95AC60BCC /* Sources */,
+				33ACD725A634FEE88C709AE7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhwotoWidget;
+			packageProductDependencies = (
+			);
+			productName = PhwotoWidget;
+			productReference = 8C2736FBCA40B7B76218FC23 /* PhwotoWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3E039960C341CE247CE318A2 /* PhwotoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B7ED8ABB8A624955C5A28D0 /* Build configuration list for PBXNativeTarget "PhwotoTests" */;
+			buildPhases = (
+				2330C19403A8A1B86E4EA7BB /* Sources */,
+				D6990B491B39270DE63E60D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhwotoTests;
+			packageProductDependencies = (
+			);
+			productName = PhwotoTests;
+			productReference = 5F82339335E544DD6704893C /* PhwotoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8449DEA34D899EDF85AAA7D6 /* PhwotoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D040C3E22C6700D11C0D358 /* Build configuration list for PBXNativeTarget "PhwotoUITests" */;
+			buildPhases = (
+				E9FB6BD837B2A92A81B74038 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CBCDD4851600EA97163CC0FD /* PBXTargetDependency */,
+			);
+			name = PhwotoUITests;
+			packageProductDependencies = (
+			);
+			productName = PhwotoUITests;
+			productReference = 5F604AB7FCF21397DBDBFE03 /* PhwotoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B5974082EE56C4CFFACE0214 /* Phwoto */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B5A4B49E31E611FFD78617D4 /* Build configuration list for PBXNativeTarget "Phwoto" */;
+			buildPhases = (
+				0839704A4259A6B0ED121BA4 /* Sources */,
+				7D57B7E427F45283C1A61B12 /* Resources */,
+				A4ADBE6720BEDE634A7DE047 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				85045C4F560D5C3968A873C5 /* PBXTargetDependency */,
+			);
+			name = Phwoto;
+			packageProductDependencies = (
+			);
+			productName = Phwoto;
+			productReference = 7241DD76B3BFD85750522782 /* Phwoto.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		48BE59050251930AB03DB411 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					312A3054F3F147AAF0DEDCDC = {
+						DevelopmentTeam = 69XRMYD9XG;
+						ProvisioningStyle = Automatic;
+					};
+					3E039960C341CE247CE318A2 = {
+						DevelopmentTeam = 69XRMYD9XG;
+						ProvisioningStyle = Automatic;
+					};
+					8449DEA34D899EDF85AAA7D6 = {
+						DevelopmentTeam = 69XRMYD9XG;
+						ProvisioningStyle = Automatic;
+						TestTargetID = B5974082EE56C4CFFACE0214;
+					};
+					B5974082EE56C4CFFACE0214 = {
+						DevelopmentTeam = 69XRMYD9XG;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8F42655D82FD365987BE2D49 /* Build configuration list for PBXProject "Phwoto" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1014D79993941A919B41D0A5;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6A76A82A88D444422E87C366 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B5974082EE56C4CFFACE0214 /* Phwoto */,
+				312A3054F3F147AAF0DEDCDC /* PhwotoWidget */,
+				3E039960C341CE247CE318A2 /* PhwotoTests */,
+				8449DEA34D899EDF85AAA7D6 /* PhwotoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		33ACD725A634FEE88C709AE7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE81FFD0D30065B70D86B70A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D57B7E427F45283C1A61B12 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94DEE8D3624191AF34FABF04 /* Assets.xcassets in Resources */,
+				0A1B974A2766487F41D4410E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6990B491B39270DE63E60D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21E8EAF84E3FF9B235C06784 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0839704A4259A6B0ED121BA4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91472B9FB587185077EFD806 /* Indexer.swift in Sources */,
+				2346291B57F646526CEFAE37 /* PhotoLoader.swift in Sources */,
+				040858A5396F2B64A55A00D3 /* PhotoStore.swift in Sources */,
+				AD4A93C40539B586BDA0DD82 /* PhwotoApp.swift in Sources */,
+				5D87C10E48844570F0BB5E36 /* Rotation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2330C19403A8A1B86E4EA7BB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F198C6EE63790B0961AE38C6 /* PhotoLoader.swift in Sources */,
+				03F1744FE0289BF0BD94F194 /* PhotoStore.swift in Sources */,
+				01B54108B3AC7C02D5FD05A3 /* PhwotoTests.swift in Sources */,
+				C1A6A3602B343CE0B69656A9 /* Rotation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A5B674E31B4ADA95AC60BCC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA25623002DA653D4DFDD6A7 /* PhotoLoader.swift in Sources */,
+				DF7C5619E1C4758682551188 /* PhotoStore.swift in Sources */,
+				43D27922D71238CEF949A934 /* PhwotoWidget.swift in Sources */,
+				08A0E83722BF3A5A176A96B4 /* Rotation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9FB6BD837B2A92A81B74038 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97496C2F3EEC3B6D5F9DF9A8 /* WidgetUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		85045C4F560D5C3968A873C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 312A3054F3F147AAF0DEDCDC /* PhwotoWidget */;
+			targetProxy = 8C9CAA6D533CD529B1E9490D /* PBXContainerItemProxy */;
+		};
+		CBCDD4851600EA97163CC0FD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B5974082EE56C4CFFACE0214 /* Phwoto */;
+			targetProxy = 67344B4BB0BE340FF123EF9C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14561B5BD9DDB0B621F87A55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 69XRMYD9XG;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2156A228F97B327F43FFEC5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Phwoto;
+			};
+			name = Debug;
+		};
+		2C4EC95E6131882F086DC48F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 69XRMYD9XG;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		39C8D0EC8657D44C4A7BACBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/PhwotoWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5FB8481634B597F495D4C432 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Phwoto.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		82181AE78404F4DF2360FAD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Phwoto;
+			};
+			name = Release;
+		};
+		841DD11E6B798B642A0C3D6E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Phwoto.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9872F082C92BAE059A273F48 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C00DA8E339657BD30DFB2109 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/PhwotoWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F35FF6C5191ACDD68F942F3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1AAF59C6927E8E8E6187C12C /* Build configuration list for PBXNativeTarget "PhwotoWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39C8D0EC8657D44C4A7BACBA /* Debug */,
+				C00DA8E339657BD30DFB2109 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4D040C3E22C6700D11C0D358 /* Build configuration list for PBXNativeTarget "PhwotoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2156A228F97B327F43FFEC5B /* Debug */,
+				82181AE78404F4DF2360FAD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5B7ED8ABB8A624955C5A28D0 /* Build configuration list for PBXNativeTarget "PhwotoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F35FF6C5191ACDD68F942F3E /* Debug */,
+				9872F082C92BAE059A273F48 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F42655D82FD365987BE2D49 /* Build configuration list for PBXProject "Phwoto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14561B5BD9DDB0B621F87A55 /* Debug */,
+				2C4EC95E6131882F086DC48F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B5A4B49E31E611FFD78617D4 /* Build configuration list for PBXNativeTarget "Phwoto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				841DD11E6B798B642A0C3D6E /* Debug */,
+				5FB8481634B597F495D4C432 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 48BE59050251930AB03DB411 /* Project object */;
+}

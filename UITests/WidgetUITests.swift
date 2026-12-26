@@ -1,0 +1,44 @@
+import XCTest
+
+/// Adds the real widget to the simulator's Home Screen.
+final class WidgetUITests: XCTestCase {
+    func testAppAndWidget() {
+        let app = XCUIApplication()
+        app.launch()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        sleep(15)
+        snap("app")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).press(forDuration: 2)
+        springboard.buttons["Edit"].firstMatch.tap()
+        springboard.buttons["Add Widget"].firstMatch.tap()
+        let field = springboard.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("Phwoto")
+        let result = springboard.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Phwoto'")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 90), "a new widget can take a while to reach the gallery")
+        snap("gallery search")
+        result.tap()
+        sleep(4)
+        snap("gallery")
+        springboard.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch.tap()
+        sleep(3)
+        springboard.buttons["Done"].firstMatch.tap()
+        sleep(8)
+        snap("home")
+        let next = springboard.buttons["Next photo"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "widget should be showing a photo")
+        next.tap()
+        sleep(5)
+        snap("after next")
+    }
+
+    private func snap(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
