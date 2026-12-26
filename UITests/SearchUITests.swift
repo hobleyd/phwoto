@@ -10,7 +10,7 @@ final class SearchUITests: XCTestCase {
         sleep(10)
         field.tap()
         field.typeText("20")
-        let suggestion = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES '20.., date, .* photos'")).firstMatch
+        let suggestion = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES '20.., date, .* photos?'")).firstMatch
         XCTAssertTrue(suggestion.waitForExistence(timeout: 10))
         snap("suggestions")
         let year = String(suggestion.label.prefix(4))

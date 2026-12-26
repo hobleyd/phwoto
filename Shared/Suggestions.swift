@@ -8,12 +8,37 @@ struct SearchTerm: Hashable, Sendable {
     var kind: Kind
 }
 
+extension SearchTerm.Kind {
+    var symbol: String {
+        switch self {
+        case .album: "rectangle.stack"
+        case .place: "mappin.and.ellipse"
+        case .label: "magnifyingglass"
+        case .date: "calendar"
+        case .type: "photo"
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .album: "album"
+        case .place: "place"
+        case .label: "in the photo"
+        case .date: "date"
+        case .type: "photo type"
+        }
+    }
+}
+
 struct SearchSuggestion: Hashable, Sendable {
     /// The whole search text to use if this is chosen.
     var search: String
     var kind: SearchTerm.Kind
     var count: Int
 }
+
+/// "1 photo" or "2 photos".
+func photoCount(_ count: Int) -> String { count == 1 ? "1 photo" : "\(count) photos" }
 
 extension PhotoStore {
     func searchTerms() -> [SearchTerm] {

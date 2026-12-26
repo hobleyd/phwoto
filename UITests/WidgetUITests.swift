@@ -38,6 +38,25 @@ final class WidgetUITests: XCTestCase {
         next.tap()
         sleep(5)
         snap("after next")
+
+        next.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: -1)).press(forDuration: 1.5)
+        springboard.buttons["Edit Widget"].firstMatch.tap()
+        sleep(3)
+        snap("settings")
+        springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'All Photos'")).firstMatch.tap()
+        let search = springboard.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10), "the search list should open")
+        sleep(2)
+        snap("search list")
+        search.tap()
+        search.typeText("20")
+        let year = springboard.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES '20[0-9][0-9].*'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout: 10), "typing should suggest years")
+        sleep(1)
+        snap("typeahead")
+        year.tap()
+        sleep(3)
+        snap("chosen")
     }
 
     private func snap(_ name: String) {

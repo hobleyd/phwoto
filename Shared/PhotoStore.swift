@@ -142,12 +142,12 @@ final class PhotoStore: @unchecked Sendable {
 
     /// Labels found in the most photos, for search suggestions.
     func commonLabels(limit: Int) -> [String] {
-        var counts: [Substring: Int] = [:]
-        let rows = query("SELECT labels FROM photos WHERE labels IS NOT NULL AND labels != ''") { Self.text($0, 0) ?? "" }
-        for row in rows {
-            for label in row.split(separator: ",") { counts[label, default: 0] += 1 }
+        var counts: [String: Int] = [:]
+        // Counted row by row, because the widget has little memory.
+        _ = query("SELECT labels FROM photos WHERE labels IS NOT NULL AND labels != ''") { row in
+            for label in (Self.text(row, 0) ?? "").split(separator: ",") { counts[String(label), default: 0] += 1 }
         }
-        return counts.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.prefix(limit).map { String($0.key) }
+        return counts.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.prefix(limit).map(\.key)
     }
 
     func albumNames() -> [String] {

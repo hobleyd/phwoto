@@ -41,12 +41,64 @@ enum ChangeInterval: Int, AppEnum {
     }
 }
 
+/// A search to choose in the widget's settings. Its id is the search text, which is empty for all photos.
+struct PhotoSearch: AppEntity {
+    static var typeDisplayRepresentation: TypeDisplayRepresentation { "Search" }
+    static var defaultQuery: PhotoSearchQuery { PhotoSearchQuery() }
+    static var allPhotos: PhotoSearch { PhotoSearch(id: "") }
+
+    var id: String
+    var detail: String?
+    var symbol = "magnifyingglass"
+
+    var displayRepresentation: DisplayRepresentation {
+        if id.isEmpty { return DisplayRepresentation(title: "All Photos", image: .init(systemName: "photo.on.rectangle")) }
+        return DisplayRepresentation(title: "\(id)", subtitle: detail.map { "\($0)" }, image: .init(systemName: symbol))
+    }
+}
+
+extension PhotoSearch {
+    init(_ suggestion: SearchSuggestion) {
+        self.init(id: suggestion.search, detail: "\(suggestion.kind.name.localizedCapitalized), \(photoCount(suggestion.count))",
+                  symbol: suggestion.kind.symbol)
+    }
+}
+
+struct PhotoSearchQuery: EntityStringQuery {
+    private var store: PhotoStore? { PhotoStore(url: PhotoStore.sharedURL, create: false) }
+
+    func entities(for identifiers: [String]) async throws -> [PhotoSearch] {
+        identifiers.map { PhotoSearch(id: $0) }
+    }
+
+    func entities(matching string: String) async throws -> [PhotoSearch] {
+        let typed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !typed.isEmpty else { return [.allPhotos] }
+        guard let store else { return [PhotoSearch(id: typed)] }
+        let suggested = store.suggestions(for: typed, from: store.searchTerms(), limit: 12).map(PhotoSearch.init)
+        // What was typed can always be chosen as it is, even if nothing matches it yet.
+        if suggested.contains(where: { $0.id.lowercased() == typed.lowercased() }) { return suggested }
+        let count = store.count(PhotoFilter(search: typed))
+        return suggested + [PhotoSearch(id: typed, detail: "As typed, \(photoCount(count))")]
+    }
+
+    func suggestedEntities() async throws -> [PhotoSearch] {
+        guard let store else { return [.allPhotos] }
+        let albums = store.albumNames().map { PhotoSearch(id: $0, detail: "Album", symbol: SearchTerm.Kind.album.symbol) }
+        let labels = store.commonLabels(limit: 20).map { PhotoSearch(id: $0) }
+        var seen: Set<String> = []
+        return ([.allPhotos] + albums + labels).filter { seen.insert($0.id.lowercased()).inserted }
+    }
+
+    func defaultResult() async -> PhotoSearch? { .allPhotos }
+}
+
 struct PhotoWidgetIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource { "Photos" }
     static var description: IntentDescription { "Choose which photos to show." }
 
-    @Parameter(title: "Search", description: "Leave empty to show all photos.")
-    var search: String?
+    @Parameter(title: "Search", description: "Which photos to show.")
+    var search: PhotoSearch?
 
     @Parameter(title: "Order", default: .shuffle)
     var order: PhotoOrder
@@ -61,7 +113,7 @@ struct PhotoWidgetIntent: WidgetConfigurationIntent {
     var showDate: Bool
 
     var filter: PhotoFilter {
-        PhotoFilter(search: (search ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+        PhotoFilter(search: (search?.id ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
                     order: order, includeScreenshots: includeScreenshots)
     }
 

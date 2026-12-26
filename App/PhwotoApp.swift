@@ -80,7 +80,7 @@ struct ContentView: View {
                 }
                 .foregroundStyle(.primary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(suggestion.search), \(suggestion.kind.name), \(suggestion.count) photos")
+                .accessibilityLabel("\(suggestion.search), \(suggestion.kind.name), \(photoCount(suggestion.count))")
                 .searchCompletion(suggestion.search)
             }
         }
@@ -157,28 +157,6 @@ struct ContentView: View {
     }
 }
 
-private extension SearchTerm.Kind {
-    var symbol: String {
-        switch self {
-        case .album: "rectangle.stack"
-        case .place: "mappin.and.ellipse"
-        case .label: "magnifyingglass"
-        case .date: "calendar"
-        case .type: "photo"
-        }
-    }
-
-    var name: String {
-        switch self {
-        case .album: "album"
-        case .place: "place"
-        case .label: "in the photo"
-        case .date: "date"
-        case .type: "photo type"
-        }
-    }
-}
-
 private struct Thumbnail: View {
     let id: String
     @State private var image: UIImage?
@@ -238,7 +216,7 @@ private struct WidgetHelp: View {
                 }
                 Section("Choose which photos it shows") {
                     Text("Touch and hold the widget, then tap Edit Widget.")
-                    Text("Type a search, or leave it empty to cycle through every photo. Try the search in this app first to see what matches.")
+                    Text("Tap Search and start typing, then choose from the list. Choose All Photos to cycle through everything. Try the search in this app first to see what matches.")
                 }
             }
             .navigationTitle("Widget")
