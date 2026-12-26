@@ -2,7 +2,7 @@
 
 An iPhone and iPad Home Screen widget that cycles through all your photos, or only the ones matching a search.
 
-- Search by what's in the photo ("dog", "beach"), album, month, year or place. Every word must match.
+- Search by what's in the photo ("dog", "beach"), album, month, year or place. Every word must match. Suggestions with photo counts drop down as you type.
 - Shuffle, newest first or oldest first. Every matching photo is shown before any repeats.
 - Changes every 5 minutes to once a day, with a button to skip ahead.
 

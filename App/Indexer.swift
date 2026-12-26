@@ -80,7 +80,10 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
 
     private func syncLibrary(_ store: PhotoStore) async {
         libraryChanged = false
-        await Task.detached(priority: .userInitiated) { store.replaceLibrary(with: Self.readLibrary()) }.value
+        await Task.detached(priority: .userInitiated) {
+            let library = Self.readLibrary()
+            store.replaceLibrary(with: library.photos, albums: library.albums)
+        }.value
         refreshCounts(store)
         // All-photos widgets can work from here on; searches improve as labels arrive.
         WidgetCenter.shared.reloadAllTimelines()
@@ -103,7 +106,7 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
 
     // MARK: Reading the library
 
-    nonisolated private static func readLibrary() -> [PhotoRecord] {
+    nonisolated private static func readLibrary() -> (photos: [PhotoRecord], albums: Set<String>) {
         var albums: [String: [String]] = [:]
         PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: nil).enumerateObjects { album, _, _ in
             guard let title = album.localizedTitle else { return }
@@ -133,7 +136,7 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
                                        keywords: words.joined(separator: " "),
                                        isScreenshot: asset.mediaSubtypes.contains(.photoScreenshot), cell: cell))
         }
-        return records
+        return (records, Set(albums.values.joined()))
     }
 
     // MARK: Labelling
@@ -204,7 +207,7 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
             do {
                 let place = try await geocoder.reverseGeocodeLocation(CLLocation(latitude: parts[0], longitude: parts[1])).first
                 let names = [place?.subLocality, place?.locality, place?.administrativeArea, place?.country]
-                store.setPlace(names.compactMap { $0 }.joined(separator: " "), cell: cell)
+                store.setPlace(names.compactMap { $0 }.joined(separator: ", "), cell: cell)
             } catch let error as CLError where error.code == .geocodeFoundNoResult {
                 store.setPlace("", cell: cell)
             } catch {

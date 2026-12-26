@@ -65,6 +65,11 @@ final class PhotoStore: @unchecked Sendable {
             run("CREATE INDEX IF NOT EXISTS photos_created ON photos(created, id)")
             run("CREATE INDEX IF NOT EXISTS photos_cell ON photos(cell)")
             run("CREATE TABLE IF NOT EXISTS places(cell TEXT PRIMARY KEY, name TEXT NOT NULL)")
+            if query("SELECT 1 FROM sqlite_master WHERE name = 'albums'", [], { _ in true }).isEmpty {
+                run("CREATE TABLE albums(name TEXT PRIMARY KEY)")
+                // Older versions didn't separate the parts of a place name, so look them up again.
+                run("DELETE FROM places")
+            }
             run("CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(text, tokenize = 'porter unicode61 remove_diacritics 2')")
             if query("PRAGMA user_version", [], { Int(sqlite3_column_int64($0, 0)) }).first != Self.labelVersion {
                 run("UPDATE photos SET labels = NULL")
@@ -145,6 +150,23 @@ final class PhotoStore: @unchecked Sendable {
         return counts.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.prefix(limit).map { String($0.key) }
     }
 
+    func albumNames() -> [String] {
+        query("SELECT name FROM albums ORDER BY name") { Self.text($0, 0) ?? "" }
+    }
+
+    /// Every suburb, city, state and country with photos.
+    func placeNames() -> [String] {
+        let rows = query("SELECT name FROM places") { Self.text($0, 0) ?? "" }
+        return Set(rows.flatMap { $0.components(separatedBy: ", ") }).subtracting([""]).sorted()
+    }
+
+    func dateRange() -> (oldest: Date, newest: Date)? {
+        // Photos without a date are stored as 0.
+        query("SELECT min(created), max(created) FROM photos WHERE created != 0 HAVING count(*) > 0") {
+            (Date(timeIntervalSince1970: sqlite3_column_double($0, 0)), Date(timeIntervalSince1970: sqlite3_column_double($0, 1)))
+        }.first
+    }
+
     private func conditions(_ filter: PhotoFilter) -> ([String], [Any?]) {
         var conditions = ["1"], values: [Any?] = []
         if !filter.includeScreenshots { conditions.append("screenshot = 0") }
@@ -171,7 +193,7 @@ final class PhotoStore: @unchecked Sendable {
     // MARK: Writing
 
     /// Makes the index match the library. Labels already worked out are kept.
-    func replaceLibrary(with records: [PhotoRecord]) {
+    func replaceLibrary(with records: [PhotoRecord], albums: Set<String> = []) {
         struct Known { var created: Double; var keywords: String; var cell: String?; var screenshot: Bool }
         var known: [String: Known] = [:]
         let rows = query("SELECT id, created, keywords, cell, screenshot FROM photos") {
@@ -198,6 +220,9 @@ final class PhotoStore: @unchecked Sendable {
             run("DELETE FROM search WHERE rowid = (SELECT n FROM photos WHERE id = ?)", [id])
             run("DELETE FROM photos WHERE id = ?", [id])
         }
+        let oldAlbums = Set(albumNames())
+        inBatches(Array(oldAlbums.subtracting(albums))) { run("DELETE FROM albums WHERE name = ?", [$0]) }
+        inBatches(Array(albums.subtracting(oldAlbums))) { run("INSERT OR IGNORE INTO albums(name) VALUES(?)", [$0]) }
     }
 
     func setLabels(_ labels: [(id: String, labels: [String])]) {
@@ -207,6 +232,7 @@ final class PhotoStore: @unchecked Sendable {
         }
     }
 
+    /// The parts of `name` must be separated by ", ".
     func setPlace(_ name: String, cell: String) {
         inBatches([cell]) { cell in
             run("INSERT OR REPLACE INTO places(cell, name) VALUES(?, ?)", [cell, name])

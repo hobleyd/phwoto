@@ -25,12 +25,14 @@ struct ContentView: View {
     @State private var search = ""
     @State private var results: [PhotoItem] = []
     @State private var matchCount = 0
-    @State private var suggestions: [String] = []
+    @State private var terms: [SearchTerm] = []
+    @State private var suggestions: [SearchSuggestion] = []
     @State private var opened: OpenedPhoto?
     @State private var showingHelp = false
 
     private struct OpenedPhoto: Identifiable { let id: String }
     private struct Query: Equatable { var search: String; var revision: Int }
+    private struct Typed: Equatable { var search: String; var terms: Int }
 
     var body: some View {
         NavigationStack {
@@ -48,7 +50,7 @@ struct ContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 if indexer.unlabelled > 0 { progress }
-                if search.isEmpty, !suggestions.isEmpty { suggestionRow }
+                if search.isEmpty, !commonLabels.isEmpty { suggestionRow }
                 Text(search.isEmpty ? "\(matchCount) photos" : "\(matchCount) matching “\(search)”")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -69,10 +71,29 @@ struct ContentView: View {
             }
         }
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "dog, beach, 2023, album, place")
+        .searchSuggestions {
+            ForEach(suggestions, id: \.self) { suggestion in
+                HStack {
+                    Label(suggestion.search, systemImage: suggestion.kind.symbol)
+                    Spacer()
+                    Text(suggestion.count, format: .number).foregroundStyle(.secondary)
+                }
+                .foregroundStyle(.primary)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(suggestion.search), \(suggestion.kind.name), \(suggestion.count) photos")
+                .searchCompletion(suggestion.search)
+            }
+        }
         .toolbar {
             Button("Add Widget", systemImage: "plus.square.on.square") { showingHelp = true }
         }
         .task(id: Query(search: search, revision: indexer.revision)) { await runSearch() }
+        .task(id: indexer.revision) { await loadTerms() }
+        .task(id: Typed(search: search, terms: terms.count)) { await suggest() }
+    }
+
+    private var commonLabels: [String] {
+        terms.lazy.filter { $0.kind == .label }.prefix(20).map(\.text)
     }
 
     private var progress: some View {
@@ -87,7 +108,7 @@ struct ContentView: View {
     private var suggestionRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
-                ForEach(suggestions, id: \.self) { label in
+                ForEach(commonLabels, id: \.self) { label in
                     Button(label) { search = label }.buttonStyle(.bordered).buttonBorderShape(.capsule)
                 }
             }
@@ -113,9 +134,48 @@ struct ContentView: View {
         try? await Task.sleep(for: .milliseconds(200))
         guard !Task.isCancelled, let store = indexer.store else { return }
         let filter = PhotoFilter(search: search, order: .newest)
-        let found = await Task.detached { (store.matches(filter, limit: 1000), store.count(filter), store.commonLabels(limit: 20)) }.value
+        let found = await Task.detached { (store.matches(filter, limit: 1000), store.count(filter)) }.value
         guard !Task.isCancelled else { return }
-        (results, matchCount, suggestions) = found
+        (results, matchCount) = found
+    }
+
+    private func loadTerms() async {
+        guard let store = indexer.store else { return }
+        let found = await Task.detached { store.searchTerms() }.value
+        guard !Task.isCancelled else { return }
+        terms = found
+    }
+
+    private func suggest() async {
+        guard !search.isEmpty else { return suggestions = [] }
+        try? await Task.sleep(for: .milliseconds(80))
+        guard !Task.isCancelled, let store = indexer.store else { return }
+        let (search, terms) = (search, terms)
+        let found = await Task.detached { store.suggestions(for: search, from: terms) }.value
+        guard !Task.isCancelled else { return }
+        suggestions = found
+    }
+}
+
+private extension SearchTerm.Kind {
+    var symbol: String {
+        switch self {
+        case .album: "rectangle.stack"
+        case .place: "mappin.and.ellipse"
+        case .label: "magnifyingglass"
+        case .date: "calendar"
+        case .type: "photo"
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .album: "album"
+        case .place: "place"
+        case .label: "in the photo"
+        case .date: "date"
+        case .type: "photo type"
+        }
     }
 }
 

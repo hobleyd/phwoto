@@ -31,6 +31,28 @@ final class PhwotoTests: XCTestCase {
         XCTAssertEqual(ids("\"cat*"), ["b"])
     }
 
+    private func suggest(_ typed: String) -> [String] {
+        store.suggestions(for: typed, from: store.searchTerms()).map(\.search)
+    }
+
+    func testSuggestionsCompleteWhatIsTyped() {
+        store.replaceLibrary(with: [record("a", "Summer Holiday 1970 January", cell: "1,1"), record("b", "Hobbies 1970 January")],
+                             albums: ["Summer Holiday", "Hobbies", "Empty"])
+        store.setLabels([("a", ["dog", "hot dog"]), ("b", ["cat"])])
+        store.setPlace("Montréal, Canada", cell: "1,1")
+        XCTAssertEqual(suggest("ho"), ["Hobbies", "hot dog", "Summer Holiday"], "matches at the start come first")
+        XCTAssertEqual(suggest("dog ho"), ["dog hot dog", "dog Summer Holiday"], "only combinations that find something")
+        XCTAssertEqual(suggest("summer h"), ["Summer Holiday", "summer hot dog"])
+        XCTAssertEqual(suggest("MONTRE"), ["Montréal"])
+        XCTAssertEqual(suggest("197"), ["1970"])
+        XCTAssertEqual(suggest("emp"), [])
+        XCTAssertEqual(suggest(" "), [])
+        XCTAssertEqual(store.suggestions(for: "dog", from: store.searchTerms()).first?.count, 1)
+
+        store.replaceLibrary(with: [record("a")], albums: [])
+        XCTAssertEqual(store.albumNames(), [])
+    }
+
     func testLibraryUpdateKeepsLabelsAndRemovesDeletedPhotos() {
         store.replaceLibrary(with: [record("a"), record("b")])
         store.setLabels([("a", ["dog"]), ("b", ["dog"])])

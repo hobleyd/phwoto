@@ -16,11 +16,15 @@
 		2346291B57F646526CEFAE37 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3396F1636301AA89E7B5874 /* PhotoLoader.swift */; };
 		43D27922D71238CEF949A934 /* PhwotoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D54D84035CAAFE0F8F4CF223 /* PhwotoWidget.swift */; };
 		5D87C10E48844570F0BB5E36 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA4555B1339DCA29AAEA5E /* Rotation.swift */; };
+		609FC9E395AF015E222261A1 /* SearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68260BD8B632B6F16A12A570 /* SearchUITests.swift */; };
 		91472B9FB587185077EFD806 /* Indexer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8810F6FAF18D9565DE216EB5 /* Indexer.swift */; };
 		94DEE8D3624191AF34FABF04 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F810368299988C73F4B47CC3 /* Assets.xcassets */; };
 		97496C2F3EEC3B6D5F9DF9A8 /* WidgetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */; };
+		9935B5512A41DDED4B39049D /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FDB907FE5BBB833A081B1C /* Suggestions.swift */; };
 		AD4A93C40539B586BDA0DD82 /* PhwotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440DECC56DF274F55204AB97 /* PhwotoApp.swift */; };
 		AE81FFD0D30065B70D86B70A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */; };
+		B092097AD1A94D2D376F9321 /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FDB907FE5BBB833A081B1C /* Suggestions.swift */; };
+		B0A5EF74DA560CB0BFCD096A /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FDB907FE5BBB833A081B1C /* Suggestions.swift */; };
 		C1A6A3602B343CE0B69656A9 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA4555B1339DCA29AAEA5E /* Rotation.swift */; };
 		C9971F0A809578D424AD69FE /* PhwotoWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8C2736FBCA40B7B76218FC23 /* PhwotoWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DA25623002DA653D4DFDD6A7 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3396F1636301AA89E7B5874 /* PhotoLoader.swift */; };
@@ -61,12 +65,14 @@
 
 /* Begin PBXFileReference section */
 		1EBA4555B1339DCA29AAEA5E /* Rotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rotation.swift; sourceTree = "<group>"; };
+		24FDB907FE5BBB833A081B1C /* Suggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Suggestions.swift; sourceTree = "<group>"; };
 		2D29D4E207AB5435523E8FD6 /* Phwoto.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Phwoto.entitlements; sourceTree = "<group>"; };
 		440DECC56DF274F55204AB97 /* PhwotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhwotoApp.swift; sourceTree = "<group>"; };
 		5F604AB7FCF21397DBDBFE03 /* PhwotoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhwotoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F82339335E544DD6704893C /* PhwotoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhwotoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetUITests.swift; sourceTree = "<group>"; };
 		62B3FA596F4D5879F039FAE1 /* PhwotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhwotoTests.swift; sourceTree = "<group>"; };
+		68260BD8B632B6F16A12A570 /* SearchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchUITests.swift; sourceTree = "<group>"; };
 		7241DD76B3BFD85750522782 /* Phwoto.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Phwoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		77546494B1C9F2A5868651CE /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
 		796C23C8E378D0D5E550E1AD /* PhwotoWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PhwotoWidget.entitlements; sourceTree = "<group>"; };
@@ -118,6 +124,7 @@
 				77546494B1C9F2A5868651CE /* PhotoStore.swift */,
 				BEEFF4FB2EA70E7EBE9A1927 /* PrivacyInfo.xcprivacy */,
 				1EBA4555B1339DCA29AAEA5E /* Rotation.swift */,
+				24FDB907FE5BBB833A081B1C /* Suggestions.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -148,6 +155,7 @@
 		BF2471E89FF5BEE99A091E82 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
+				68260BD8B632B6F16A12A570 /* SearchUITests.swift */,
 				5FD1B37E2A61CEF3664269C9 /* WidgetUITests.swift */,
 			);
 			path = UITests;
@@ -316,6 +324,7 @@
 				040858A5396F2B64A55A00D3 /* PhotoStore.swift in Sources */,
 				AD4A93C40539B586BDA0DD82 /* PhwotoApp.swift in Sources */,
 				5D87C10E48844570F0BB5E36 /* Rotation.swift in Sources */,
+				B092097AD1A94D2D376F9321 /* Suggestions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -327,6 +336,7 @@
 				03F1744FE0289BF0BD94F194 /* PhotoStore.swift in Sources */,
 				01B54108B3AC7C02D5FD05A3 /* PhwotoTests.swift in Sources */,
 				C1A6A3602B343CE0B69656A9 /* Rotation.swift in Sources */,
+				B0A5EF74DA560CB0BFCD096A /* Suggestions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -338,6 +348,7 @@
 				DF7C5619E1C4758682551188 /* PhotoStore.swift in Sources */,
 				43D27922D71238CEF949A934 /* PhwotoWidget.swift in Sources */,
 				08A0E83722BF3A5A176A96B4 /* Rotation.swift in Sources */,
+				9935B5512A41DDED4B39049D /* Suggestions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,6 +356,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				609FC9E395AF015E222261A1 /* SearchUITests.swift in Sources */,
 				97496C2F3EEC3B6D5F9DF9A8 /* WidgetUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
