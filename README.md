@@ -17,6 +17,10 @@ xcodegen generate
 open Phwoto.xcodeproj
 ```
 
+## Releasing
+
+Every push to `main` runs the unit tests and uploads a build to TestFlight (`.github/workflows/release.yml`). The build number is the workflow's run number. Raise `MARKETING_VERSION` in `project.yml` for a new version.
+
 ## Layout
 
 - `App`: the app, which scans the library and builds the index

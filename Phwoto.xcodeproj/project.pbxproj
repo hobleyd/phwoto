@@ -241,7 +241,6 @@
 				TargetAttributes = {
 					312A3054F3F147AAF0DEDCDC = {
 						DevelopmentTeam = 69XRMYD9XG;
-						ProvisioningStyle = Automatic;
 					};
 					3E039960C341CE247CE318A2 = {
 						DevelopmentTeam = 69XRMYD9XG;
@@ -254,7 +253,6 @@
 					};
 					B5974082EE56C4CFFACE0214 = {
 						DevelopmentTeam = 69XRMYD9XG;
-						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -513,6 +511,67 @@
 			};
 			name = Release;
 		};
+		33CDDBD2930EDF6695D771A0 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 69XRMYD9XG;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
+		};
 		39C8D0EC8657D44C4A7BACBA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -545,6 +604,25 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		7A623D0D5B7536AA005551CF /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/PhwotoWidget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.widget;
+				PROVISIONING_PROFILE_SPECIFIER = "Phwoto Widget App Store";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
 		};
 		82181AE78404F4DF2360FAD3 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -580,6 +658,23 @@
 			};
 			name = Debug;
 		};
+		8E43FCE57BD697B5BD419BF5 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Phwoto;
+			};
+			name = AppStore;
+		};
 		9872F082C92BAE059A273F48 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -596,6 +691,25 @@
 			};
 			name = Release;
 		};
+		B01CD1FA710C1503439AB32A /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Phwoto.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto;
+				PROVISIONING_PROFILE_SPECIFIER = "Phwoto App Store";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
+		};
 		C00DA8E339657BD30DFB2109 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -611,6 +725,22 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		D449BF6843845ECFE57AF555 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.sharpblue.phwoto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
 		};
 		F35FF6C5191ACDD68F942F3E /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -634,47 +764,52 @@
 		1AAF59C6927E8E8E6187C12C /* Build configuration list for PBXNativeTarget "PhwotoWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				7A623D0D5B7536AA005551CF /* AppStore */,
 				39C8D0EC8657D44C4A7BACBA /* Debug */,
 				C00DA8E339657BD30DFB2109 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		4D040C3E22C6700D11C0D358 /* Build configuration list for PBXNativeTarget "PhwotoUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				8E43FCE57BD697B5BD419BF5 /* AppStore */,
 				2156A228F97B327F43FFEC5B /* Debug */,
 				82181AE78404F4DF2360FAD3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		5B7ED8ABB8A624955C5A28D0 /* Build configuration list for PBXNativeTarget "PhwotoTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				D449BF6843845ECFE57AF555 /* AppStore */,
 				F35FF6C5191ACDD68F942F3E /* Debug */,
 				9872F082C92BAE059A273F48 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		8F42655D82FD365987BE2D49 /* Build configuration list for PBXProject "Phwoto" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				33CDDBD2930EDF6695D771A0 /* AppStore */,
 				14561B5BD9DDB0B621F87A55 /* Debug */,
 				2C4EC95E6131882F086DC48F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		B5A4B49E31E611FFD78617D4 /* Build configuration list for PBXNativeTarget "Phwoto" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				B01CD1FA710C1503439AB32A /* AppStore */,
 				841DD11E6B798B642A0C3D6E /* Debug */,
 				5FB8481634B597F495D4C432 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 /* End XCConfigurationList section */
 	};
