@@ -21,6 +21,7 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
     private(set) var revision = 0
 
     @ObservationIgnored private var work: Task<Void, Never>?
+    @ObservationIgnored private var placeWork: Task<Void, Never>?
     @ObservationIgnored private var libraryChanged = false
     @ObservationIgnored private var isObserving = false
 
@@ -31,6 +32,7 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
         start()
     }
 
+    /// Safe to call at any time; does nothing if a scan is already running.
     func start() {
         access = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         guard hasAccess, let store else { return }
@@ -38,42 +40,59 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
             isObserving = true
             PHPhotoLibrary.shared().register(self)
         }
-        guard work == nil else {
-            libraryChanged = true
-            return
-        }
+        guard work == nil else { return }
         isRunning = true
         work = Task {
-            repeat {
-                libraryChanged = false
-                await update(store)
-            } while libraryChanged && !Task.isCancelled
+            await scan(store)
             isRunning = false
             work = nil
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
 
-    func stop() { work?.cancel() }
-
-    nonisolated func photoLibraryDidChange(_ change: PHChange) {
-        Task { @MainActor in self.start() }
+    func stop() {
+        work?.cancel()
+        placeWork?.cancel()
     }
 
-    private func update(_ store: PhotoStore) async {
+    nonisolated func photoLibraryDidChange(_ change: PHChange) {
+        Task { @MainActor in
+            self.libraryChanged = true
+            self.start()
+        }
+    }
+
+    private func scan(_ store: PhotoStore) async {
+        await syncLibrary(store)
+        var lastSync = ContinuousClock.now
+        while !Task.isCancelled {
+            let labelled = await Self.labelBatch(store)
+            refreshCounts(store)
+            // iCloud can report changes constantly, so labelling always gets most of the time.
+            if libraryChanged, labelled == 0 || lastSync.duration(to: .now) > .seconds(60) {
+                await syncLibrary(store)
+                lastSync = .now
+            } else if labelled == 0 {
+                break
+            }
+        }
+    }
+
+    private func syncLibrary(_ store: PhotoStore) async {
+        libraryChanged = false
         await Task.detached(priority: .userInitiated) { store.replaceLibrary(with: Self.readLibrary()) }.value
         refreshCounts(store)
         // All-photos widgets can work from here on; searches improve as labels arrive.
         WidgetCenter.shared.reloadAllTimelines()
 
-        async let places: Void = Self.namePlaces(store)
-        while !Task.isCancelled, !libraryChanged {
-            let labelled = await Self.labelBatch(store)
-            if labelled == 0 { break }
-            refreshCounts(store)
+        // Place lookups are slow, so labelling never waits for them.
+        if placeWork == nil {
+            placeWork = Task {
+                await Self.namePlaces(store)
+                placeWork = nil
+                refreshCounts(store)
+            }
         }
-        await places
-        refreshCounts(store)
     }
 
     private func refreshCounts(_ store: PhotoStore) {
@@ -119,10 +138,11 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
 
     // MARK: Labelling
 
+    /// Returns how many photos were dealt with: 0 when there are none left, or labelling isn't working at the moment.
     nonisolated private static func labelBatch(_ store: PhotoStore) async -> Int {
         let ids = store.unlabelled(limit: 24)
-        var results: [(id: String, labels: [String])] = []
-        await withTaskGroup(of: (String, [String]).self) { group in
+        var results: [(id: String, labels: [String]?)] = []
+        await withTaskGroup(of: (String, [String]?).self) { group in
             var remaining = ids.makeIterator()
             func addNext() {
                 guard !Task.isCancelled, let id = remaining.next() else { return }
@@ -134,15 +154,27 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
                 addNext()
             }
         }
-        store.setLabels(results)
+        // If every photo failed, leave them all for next time. Otherwise the odd failure is that photo's fault.
+        guard results.contains(where: { $0.labels != nil }) else { return 0 }
+        store.setLabels(results.map { ($0.id, $0.labels ?? []) })
         return results.count
     }
 
     /// Uses the small preview already on the device, so scanning never downloads from iCloud.
-    nonisolated private static func labels(_ id: String) async -> [String] {
+    /// Returns nil if the photo couldn't be read or labelled.
+    nonisolated private static func labels(_ id: String) async -> [String]? {
         guard let asset = PhotoLoader.asset(id),
               let image = await PhotoLoader.image(asset, pixels: CGSize(width: 360, height: 360), fill: false, network: false),
-              let cgImage = image.cgImage else { return [] }
+              let cgImage = image.cgImage else { return nil }
+        // Vision blocks its thread, which must not be one of Swift concurrency's few.
+        return await withCheckedContinuation { continuation in
+            visionQueue.async { continuation.resume(returning: classify(cgImage)) }
+        }
+    }
+
+    nonisolated private static let visionQueue = DispatchQueue(label: "phwoto.vision", qos: .userInitiated, attributes: .concurrent)
+
+    nonisolated private static func classify(_ image: CGImage) -> [String]? {
         let request = VNClassifyImageRequest()
         #if targetEnvironment(simulator)
         // The simulator has no Neural Engine, and its GPU can't run this model.
@@ -151,12 +183,13 @@ final class Indexer: NSObject, PHPhotoLibraryChangeObserver {
         }
         #endif
         do {
-            try VNImageRequestHandler(cgImage: cgImage, orientation: .up).perform([request])
+            try VNImageRequestHandler(cgImage: image, orientation: .up).perform([request])
         } catch {
             NSLog("Phwoto labelling: %@", "\(error)")
+            return nil
         }
         return (request.results ?? [])
-            .filter { $0.hasMinimumRecall(0.01, forPrecision: 0.9) }
+            .filter { $0.confidence >= 0.3 || $0.hasMinimumRecall(0.01, forPrecision: 0.9) }
             .map { $0.identifier.replacingOccurrences(of: "_", with: " ") }
     }
 

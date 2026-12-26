@@ -18,7 +18,12 @@ final class WidgetUITests: XCTestCase {
         field.tap()
         field.typeText("Phwoto")
         let result = springboard.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Phwoto'")).firstMatch
-        XCTAssertTrue(result.waitForExistence(timeout: 90), "a new widget can take a while to reach the gallery")
+        // A newly installed widget takes a while to reach the gallery, and an open search doesn't refresh.
+        for _ in 0..<10 where !result.waitForExistence(timeout: 8) {
+            field.typeText(XCUIKeyboardKey.delete.rawValue)
+            field.typeText("o")
+        }
+        XCTAssertTrue(result.exists, "widget should be in the gallery")
         snap("gallery search")
         result.tap()
         sleep(4)

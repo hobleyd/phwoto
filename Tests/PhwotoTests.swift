@@ -88,6 +88,13 @@ final class PhwotoTests: XCTestCase {
         XCTAssertFalse(skipped.skipRequested)
     }
 
+    func testReopeningKeepsLabels() {
+        store.replaceLibrary(with: [record("a")])
+        store.setLabels([("a", ["dog"])])
+        store = PhotoStore(url: url, create: true)
+        XCTAssertEqual(ids("dog"), ["a"])
+    }
+
     func testPhotoLinkRoundTrip() {
         let id = "ABC-1/L0/001"
         XCTAssertEqual(PhotoLink.url(id).flatMap(PhotoLink.id), id)

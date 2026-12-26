@@ -32,6 +32,9 @@ struct PhotoRecord {
 final class PhotoStore: @unchecked Sendable {
     static let appGroup = "group.au.com.sharpblue.phwoto"
 
+    /// Raise this when the labelling rules change, so every photo is labelled again.
+    private static let labelVersion = 1
+
     static var sharedURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?
             .appendingPathComponent("index.sqlite")
@@ -63,6 +66,10 @@ final class PhotoStore: @unchecked Sendable {
             run("CREATE INDEX IF NOT EXISTS photos_cell ON photos(cell)")
             run("CREATE TABLE IF NOT EXISTS places(cell TEXT PRIMARY KEY, name TEXT NOT NULL)")
             run("CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(text, tokenize = 'porter unicode61 remove_diacritics 2')")
+            if query("PRAGMA user_version", [], { Int(sqlite3_column_int64($0, 0)) }).first != Self.labelVersion {
+                run("UPDATE photos SET labels = NULL")
+                run("PRAGMA user_version = \(Self.labelVersion)")
+            }
         }
     }
 
