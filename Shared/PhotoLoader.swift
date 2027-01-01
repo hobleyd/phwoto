@@ -7,12 +7,15 @@ enum PhotoLoader {
     }
 
     /// Loads a photo at roughly `pixels`, downloading from iCloud if needed. If the full
-    /// version hasn't arrived within `timeout`, returns the local preview instead.
+    /// version hasn't arrived within `timeout`, returns the local preview instead. With
+    /// `exact`, the image is no bigger than it needs to be to fill `pixels`; otherwise
+    /// Photos may hand back a much larger one it has cached, which is quicker but can be
+    /// several times the memory.
     static func image(_ asset: PHAsset, pixels: CGSize, fill: Bool, network: Bool = true,
-                      timeout: TimeInterval = 4) async -> UIImage? {
+                      exact: Bool = false, timeout: TimeInterval = 4) async -> UIImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = .opportunistic
-        options.resizeMode = .fast
+        options.resizeMode = exact ? .exact : .fast
         options.isNetworkAccessAllowed = network
 
         let best = BestImage()

@@ -158,7 +158,14 @@ struct PhotoEntry: TimelineEntry {
 
 struct PhotoProvider: AppIntentTimelineProvider {
     /// Several photos per reload, because iOS limits how often a widget may reload each day.
-    private static let slotsPerTimeline = 8
+    /// iOS draws every entry of a timeline at once, though, in a widget's roughly 30 MB, so
+    /// bigger widgets, whose photos cost more memory, plan fewer: 8 for small, 4 for medium
+    /// and 3 for large.
+    private static func slotsPerTimeline(_ size: CGSize) -> Int {
+        let smallArea = 180.0 * 180.0
+        let area = max(1, size.width * size.height)
+        return max(3, min(8, Int((8 * smallArea / area).rounded())))
+    }
 
     func placeholder(in context: Context) -> PhotoEntry {
         PhotoEntry(date: .now, content: .sample)
@@ -184,7 +191,7 @@ struct PhotoProvider: AppIntentTimelineProvider {
         let interval = TimeInterval(intent.interval.rawValue * 60)
         let filter = intent.filter
         let rotation = Rotation.load(intent.rotationKey)
-            .planned(from: now, every: interval, count: Self.slotsPerTimeline) { store.next(after: $0, filter: filter, limit: $1) }
+            .planned(from: now, every: interval, count: Self.slotsPerTimeline(context.displaySize)) { store.next(after: $0, filter: filter, limit: $1) }
         guard let last = rotation.slots.last else {
             return message(emptyMessage(filter, store), symbol: "magnifyingglass", now)
         }
@@ -217,13 +224,14 @@ struct PhotoProvider: AppIntentTimelineProvider {
         return "No photos match “\(filter.search)”"
     }
 
-    /// Kept compressed, and at most 1000 px, to stay inside the widget's 30 MB memory limit.
+    /// Kept compressed, at most 1000 px and 700,000 pixels (which only the large size
+    /// reaches), to stay inside the widget's 30 MB memory limit.
     private func jpeg(_ photo: PhotoItem, _ context: Context) async -> Data? {
         let size = context.displaySize
-        let scale = min(3, 1000 / max(size.width, size.height))
+        let scale = min(3, 1000 / max(size.width, size.height), (700_000 / max(1, size.width * size.height)).squareRoot())
         let pixels = CGSize(width: (size.width * scale).rounded(), height: (size.height * scale).rounded())
         guard let asset = PhotoLoader.asset(photo.id),
-              let image = await PhotoLoader.image(asset, pixels: pixels, fill: true, timeout: 2.5) else { return nil }
+              let image = await PhotoLoader.image(asset, pixels: pixels, fill: true, exact: true, timeout: 2.5) else { return nil }
         return autoreleasepool { PhotoLoader.jpeg(image, croppedTo: pixels) }
     }
 }
