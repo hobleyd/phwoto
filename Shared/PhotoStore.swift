@@ -29,6 +29,11 @@ struct PhotoRecord {
 }
 
 /// The search index, shared between the app (which writes) and the widget (which only reads).
+///
+/// Veyra (the music app) reads it too, over the same app group, to find photos
+/// of what a song mentions (its App/Visualizer/PhwotoIndex.swift). It relies on
+/// `photos(n, id, screenshot)` and the full-text `search` table with rowid =
+/// photos.n: change those, and change Veyra's reader with them.
 final class PhotoStore: @unchecked Sendable {
     static let appGroup = "group.au.com.sharpblue.phwoto"
 
